@@ -1,0 +1,63 @@
+PUNTO 1. 
+
+USE db_university;
+
+SELECT students.id, students.name, students.surname, degrees.name
+FROM students
+JOIN degrees
+ON students.degree_id = degrees.id
+WHERE degrees.name = "Corso di Laurea in Economia"
+ORDER BY students.id
+
+PUNTO 2.
+
+USE db_university;
+
+SELECT degrees.name AS corso_di_laurea, departments.name AS dipartimento
+FROM degrees
+JOIN departments ON degrees.department_id = departments.id
+WHERE departments.id = 7;
+
+PUNTO 3.
+
+USE db_university;
+
+SELECT courses.name AS corso, teachers.name, teachers.surname
+FROM courses
+JOIN course_teacher ON courses.id = course_teacher.course_id
+JOIN teachers ON teachers.id = course_teacher.teacher_id
+WHERE teachers.id = 44;
+
+PUNTO 4.
+
+USE db_university;
+
+SELECT students.name, students.surname, degrees.name AS corso_di_laurea, departments.name AS dipartimento
+FROM students 
+JOIN degrees ON students.degree_id = degrees.id
+JOIN departments ON degrees.department_id = departments.id
+ORDER BY students.surname, students.name;					
+
+PUNTO 5.
+
+USE db_university;
+
+SELECT degrees.name AS corso_di_laurea,courses.name AS corso,teachers.name AS nome_insegnante,teachers.surname AS cognome_insegnante
+FROM degrees
+JOIN courses ON degrees.id = courses.degree_id
+JOIN course_teacher ON courses.id = course_teacher.course_id
+JOIN teachers ON teachers.id = course_teacher.teacher_id
+ORDER BY degrees.name, courses.name, teachers.surname;
+
+PUNTO 6.
+
+USE db_university;
+
+SELECT * FROM departments WHERE name LIKE "%Matematica%";
+FROM teachers
+JOIN course_teacher ON teachers.id = course_teacher.teacher_id
+JOIN courses ON course_teacher.course_id = courses.id
+JOIN degrees ON courses.degree_id = degrees.id
+JOIN departments ON degrees.department_id = departments.id
+WHERE departments.id = 5
+ORDER BY teachers.surname, teachers.name;
